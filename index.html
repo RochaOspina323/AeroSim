@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Pista de Aterrizaje - Arduino</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>AeroSim</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#proyecto" class="nav-link">Proyecto</a></li>
+                <li><a href="#componentes" class="nav-link">Componentes</a></li>
+                <li><a href="#simulacion" class="nav-link">Simulación</a></li>
+                <li><a href="#codigo" class="nav-link">Código</a></li>
+                <li><a href="#resultados" class="nav-link">Resultados</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="highlight">Simulador de Pista</span>
+                    <br>de Aterrizaje con Arduino
+                </h1>
+                <p class="hero-subtitle">
+                    Proyecto de Tecnología e Informática - Grado 11°
+                    <br>Automatización y Control con Microcontroladores
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('proyecto')">
+                        <i class="fas fa-rocket"></i> Ver Proyecto
+                    </button>
+                    <button class="btn btn-secondary" onclick="startSimulation()">
+                        <i class="fas fa-play"></i> Iniciar Simulación
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="runway-container">
+                    <div class="runway">
+                        <div class="runway-lights">
+                            <div class="light red" id="light-red-1"></div>
+                            <div class="light yellow" id="light-yellow-1"></div>
+                            <div class="light green" id="light-green-1"></div>
+                        </div>
+                        <div class="airplane" id="airplane">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <div class="runway-lights right">
+                            <div class="light red" id="light-red-2"></div>
+                            <div class="light yellow" id="light-yellow-2"></div>
+                            <div class="light green" id="light-green-2"></div>
+                        </div>
+                    </div>
+                    <div class="control-panel">
+                        <div class="arduino-board">
+                            <div class="arduino-label">Arduino UNO</div>
+                            <div class="pins">
+                                <div class="pin active" data-pin="13">13</div>
+                                <div class="pin active" data-pin="12">12</div>
+                                <div class="pin active" data-pin="8">8</div>
+                                <div class="pin active" data-pin="7">7</div>
+                                <div class="pin active" data-pin="6">6</div>
+                                <div class="pin active" data-pin="5">5</div>
+                                <div class="pin active" data-pin="2">2</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Información del Proyecto -->
+    <section id="proyecto" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Sobre el Proyecto</h2>
+                <p class="section-subtitle">Un simulador educativo que recrea el proceso de autorización de despegue</p>
+            </div>
+            
+            <div class="project-info">
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Proyecto Educativo</h3>
+                    <p>Desarrollado por estudiantes de grado 11° para aprender programación, electrónica y automatización de manera práctica y divertida.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Tecnología Arduino</h3>
+                    <p>Utilizamos Arduino UNO como cerebro del proyecto, controlando LEDs, buzzer y motor para simular un sistema aeroportuario real.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h3>Simulación Real</h3>
+                    <p>Replica el proceso de autorización de despegue con luces de señalización, alertas sonoras y movimiento del avión.</p>
+                </div>
+            </div>
+
+            <div class="project-details">
+                <div class="detail-section">
+                    <h3><i class="fas fa-bullseye"></i> Objetivos del Proyecto</h3>
+                    <ul class="objectives-list">
+                        <li>Aprender programación básica con Arduino</li>
+                        <li>Entender conceptos de electrónica y automatización</li>
+                        <li>Simular procesos reales de control aeronáutico</li>
+                        <li>Desarrollar habilidades de trabajo en equipo</li>
+                        <li>Aplicar conocimientos de matemáticas y física</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <h3><i class="fas fa-cogs"></i> ¿Cómo Funciona?</h3>
+                    <div class="process-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Luces Rojas</h4>
+                                <p>Se encienden indicando "espera" - el avión debe permanecer en posición</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Luces Amarillas</h4>
+                                <p>Se agregan a las rojas indicando "preparación" - el avión se alista</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Luces Verdes</h4>
+                                <p>Se encienden junto con buzzer y motor - "despegue autorizado"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Componentes -->
+    <section id="componentes" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Componentes del Sistema</h2>
+                <p class="section-subtitle">Conoce cada parte que hace posible nuestro simulador</p>
+            </div>
+            
+            <div class="components-grid">
+                <div class="component-card" data-component="arduino">
+                    <div class="component-image">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Arduino UNO R3</h3>
+                    <p class="component-price">$120,000 COP</p>
+                    <p>El cerebro del proyecto. Controla todos los componentes y ejecuta la programación.</p>
+                    <div class="component-specs">
+                        <span>ATmega328P</span>
+                        <span>16 MHz</span>
+                        <span>14 pines digitales</span>
+                    </div>
+                </div>
+                
+                <div class="component-card" data-component="leds">
+                    <div class="component-image">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>LEDs de Señalización</h3>
+                    <p class="component-price">$6,000 COP</p>
+                    <p>6 LEDs en total: 2 rojos, 2 amarillos y 2 verdes para simular ambos lados de la pista.</p>
+                    <div class="component-specs">
+                        <span>5mm</span>
+                        <span>20mA</span>
+                        <span>Alta eficiencia</span>
+                    </div>
+                </div>
+                
+                <div class="component-card" data-component="buzzer">
+                    <div class="component-image">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                    <h3>Buzzer Piezoeléctrico</h3>
+                    <p class="component-price">$8,000 COP</p>
+                    <p>Genera alertas sonoras durante la fase de despegue para mayor realismo.</p>
+                    <div class="component-specs">
+                        <span>5V</span>
+                        <span>85dB</span>
+                        <span>2.3kHz</span>
+                    </div>
+                </div>
+                
+                <div class="component-card" data-component="motor">
+                    <div class="component-image">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Motor DC + Driver</h3>
+                    <p class="component-price">$47,000 COP</p>
+                    <p>Motor con reductor y driver L293D para controlar el movimiento del avión.</p>
+                    <div class="component-specs">
+                        <span>6V</span>
+                        <span>200 RPM</span>
+                        <span>Control bidireccional</span>
+                    </div>
+                </div>
+                
+                <div class="component-card" data-component="electronics">
+                    <div class="component-image">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Componentes Electrónicos</h3>
+                    <p class="component-price">$46,200 COP</p>
+                    <p>Resistencias, protoboard, cables jumper y fuente de alimentación.</p>
+                    <div class="component-specs">
+                        <span>Resistencias 220Ω</span>
+                        <span>Protoboard 830</span>
+                        <span>Fuente 9V</span>
+                    </div>
+                </div>
+                
+                <div class="component-card" data-component="materials">
+                    <div class="component-image">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Materiales Mecánicos</h3>
+                    <p class="component-price">$25,000 COP</p>
+                    <p>Base de MDF, soportes, tornillos y materiales para la estructura física.</p>
+                    <div class="component-specs">
+                        <span>MDF 12mm</span>
+                        <span>Soportes</span>
+                        <span>Tornillería</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="total-cost">
+                <div class="cost-summary">
+                    <h3>Costo Total del Proyecto</h3>
+                    <div class="cost-amount">$262,200 COP</div>
+                    <p>Aproximadamente $65.55 USD - Muy económico comparado con simuladores comerciales</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulación Interactiva -->
+    <section id="simulacion" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Simulación Interactiva</h2>
+                <p class="section-subtitle">Observa cómo funciona nuestro sistema paso a paso</p>
+            </div>
+            
+            <div class="simulation-container">
+                <div class="simulation-display">
+                    <div class="runway-simulation">
+                        <div class="runway-track">
+                            <div class="lights-left">
+                                <div class="sim-light red" id="sim-red-1">
+                                    <span>Pin 13</span>
+                                </div>
+                                <div class="sim-light yellow" id="sim-yellow-1">
+                                    <span>Pin 12</span>
+                                </div>
+                                <div class="sim-light green" id="sim-green-1">
+                                    <span>Pin 8</span>
+                                </div>
+                            </div>
+                            
+                            <div class="airplane-track">
+                                <div class="sim-airplane" id="sim-airplane">
+                                    <i class="fas fa-plane"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="lights-right">
+                                <div class="sim-light red" id="sim-red-2">
+                                    <span>Pin 7</span>
+                                </div>
+                                <div class="sim-light yellow" id="sim-yellow-2">
+                                    <span>Pin 6</span>
+                                </div>
+                                <div class="sim-light green" id="sim-green-2">
+                                    <span>Pin 5</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="simulation-status">
+                            <div class="status-indicator">
+                                <div class="status-icon">
+                                    <i class="fas fa-circle" id="status-icon"></i>
+                                </div>
+                                <div class="status-text" id="status-text">Sistema Listo</div>
+                            </div>
+                            
+                            <div class="audio-indicator" id="audio-indicator">
+                                <i class="fas fa-volume-up"></i>
+                                <span>Buzzer (Pin 2)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="simulation-controls">
+                    <button class="btn btn-success" id="start-sim" onclick="startDetailedSimulation()">
+                        <i class="fas fa-play"></i> Iniciar Simulación
+                    </button>
+                    <button class="btn btn-warning" id="pause-sim" onclick="pauseSimulation()" disabled>
+                        <i class="fas fa-pause"></i> Pausar
+                    </button>
+                    <button class="btn btn-danger" id="stop-sim" onclick="stopSimulation()" disabled>
+                        <i class="fas fa-stop"></i> Detener
+                    </button>
+                    <button class="btn btn-info" onclick="resetSimulation()">
+                        <i class="fas fa-redo"></i> Reiniciar
+                    </button>
+                </div>
+                
+                <div class="simulation-timeline">
+                    <h4>Secuencia de Operación</h4>
+                    <div class="timeline">
+                        <div class="timeline-item" data-step="1">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h5>0-2s: Luces Rojas</h5>
+                                <p>Se encienden los LEDs rojos en ambos lados - "Espera"</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-step="2">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h5>2-4s: Luces Amarillas</h5>
+                                <p>Se agregan los LEDs amarillos - "Preparación"</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-step="3">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h5>4-8s: Luces Verdes + Despegue</h5>
+                                <p>LEDs verdes + buzzer + motor - "Despegue autorizado"</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-step="4">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h5>8s+: Reinicio</h5>
+                                <p>Se apagan todas las luces y se reinicia el ciclo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Código -->
+    <section id="codigo" class="section bg-dark">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title text-white">Código del Proyecto</h2>
+                <p class="section-subtitle text-light">El programa que hace funcionar nuestro simulador</p>
+            </div>
+            
+            <div class="code-container">
+                <div class="code-tabs">
+                    <button class="tab-button active" onclick="showCodeTab('main')">Código Principal</button>
+                    <button class="tab-button" onclick="showCodeTab('setup')">Configuración</button>
+                    <button class="tab-button" onclick="showCodeTab('functions')">Funciones</button>
+                </div>
+                
+                <div class="code-content">
+                    <div class="code-tab active" id="main-code">
+                        <pre><code class="language-cpp">/*
+ * Sistema de Semáforo Dual para Despegue de Avión
+ * Arduino Uno - Proyecto Grado 11°
+ * 
+ * Dos hileras de LEDs que representan ambos extremos 
+ * de la pista de despegue
+ */
+
+// Configuración de pines
+const int LED_ROJO_1 = 13;      // Primera hilera
+const int LED_AMARILLO_1 = 12;  
+const int LED_VERDE_1 = 8;      
+
+const int LED_ROJO_2 = 7;       // Segunda hilera
+const int LED_AMARILLO_2 = 6;   
+const int LED_VERDE_2 = 5;      
+
+const int BUZZER = 2;           // Buzzer
+const int MOTOR_PIN1 = 9;       // Motor con L293D
+const int MOTOR_PIN2 = 10;      
+const int MOTOR_ENABLE = 11;    
+
+void loop() {
+  ejecutarSecuenciaDespegue();
+  delay(5000); // Pausa antes de repetir
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-tab" id="setup-code">
+                        <pre><code class="language-cpp">void setup() {
+  // Configurar LEDs primera hilera
+  pinMode(LED_ROJO_1, OUTPUT);
+  pinMode(LED_AMARILLO_1, OUTPUT);
+  pinMode(LED_VERDE_1, OUTPUT);
+  
+  // Configurar LEDs segunda hilera
+  pinMode(LED_ROJO_2, OUTPUT);
+  pinMode(LED_AMARILLO_2, OUTPUT);
+  pinMode(LED_VERDE_2, OUTPUT);
+  
+  // Configurar buzzer y motor
+  pinMode(BUZZER, OUTPUT);
+  pinMode(MOTOR_PIN1, OUTPUT);
+  pinMode(MOTOR_PIN2, OUTPUT);
+  pinMode(MOTOR_ENABLE, OUTPUT);
+  
+  // Inicializar comunicación serie
+  Serial.begin(9600);
+  Serial.println("=== SISTEMA INICIADO ===");
+  
+  // Apagar todos los componentes
+  apagarTodosComponentes();
+  
+  // Espera inicial
+  delay(2000);
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-tab" id="functions-code">
+                        <pre><code class="language-cpp">void ejecutarSecuenciaDespegue() {
+  Serial.println("Iniciando secuencia...");
+  
+  // FASE 1: LEDs ROJOS (2 segundos)
+  digitalWrite(LED_ROJO_1, HIGH);
+  digitalWrite(LED_ROJO_2, HIGH);
+  Serial.println("ROJOS - Espera");
+  delay(2000);
+  
+  // FASE 2: LEDs AMARILLOS (mantener rojos)
+  digitalWrite(LED_AMARILLO_1, HIGH);
+  digitalWrite(LED_AMARILLO_2, HIGH);
+  Serial.println("AMARILLOS - Preparación");
+  delay(2000);
+  
+  // FASE 3: LEDs VERDES + BUZZER + MOTOR
+  digitalWrite(LED_VERDE_1, HIGH);
+  digitalWrite(LED_VERDE_2, HIGH);
+  Serial.println("VERDES - Despegue autorizado");
+  
+  activarBuzzerYMotor();
+  
+  // Finalizar
+  apagarTodosComponentes();
+  Serial.println("Secuencia completada");
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="code-explanation">
+                    <h4><i class="fas fa-info-circle"></i> Explicación del Código</h4>
+                    <div class="explanation-grid">
+                        <div class="explanation-item">
+                            <h5>Configuración de Pines</h5>
+                            <p>Definimos qué pin de Arduino controla cada componente. Los LEDs usan pines digitales del 5 al 13.</p>
+                        </div>
+                        <div class="explanation-item">
+                            <h5>Secuencia Principal</h5>
+                            <p>La función <code>ejecutarSecuenciaDespegue()</code> controla todo el proceso paso a paso.</p>
+                        </div>
+                        <div class="explanation-item">
+                            <h5>Control de Tiempo</h5>
+                            <p>Usamos <code>delay()</code> para controlar cuánto tiempo permanece cada luz encendida.</p>
+                        </div>
+                        <div class="explanation-item">
+                            <h5>Comunicación Serie</h5>
+                            <p>El <code>Serial.println()</code> nos permite ver qué está pasando en tiempo real.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resultados -->
+    <section id="resultados" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Resultados y Logros</h2>
+                <p class="section-subtitle">Lo que hemos conseguido con este proyecto</p>
+            </div>
+            
+            <div class="results-grid">
+                <div class="result-card success">
+                    <div class="result-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Sistema Funcional</h3>
+                    <p>El simulador funciona perfectamente, ejecutando la secuencia completa de luces, sonido y movimiento.</p>
+                </div>
+                
+                <div class="result-card success">
+                    <div class="result-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Programación Exitosa</h3>
+                    <p>Logramos programar Arduino correctamente, entendiendo cada línea de código y su función.</p>
+                </div>
+                
+                <div class="result-card success">
+                    <div class="result-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Aprendizaje Integral</h3>
+                    <p>Desarrollamos conocimientos en electrónica, programación, automatización y trabajo en equipo.</p>
+                </div>
+                
+                <div class="result-card success">
+                    <div class="result-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Proyecto Económico</h3>
+                    <p>Con solo $262,200 COP creamos un simulador que normalmente costaría millones de pesos.</p>
+                </div>
+            </div>
+            
+            <div class="achievements">
+                <h3>Competencias Desarrolladas</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-progress="90"></div>
+                        </div>
+                        <span>Programación Arduino</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-progress="85"></div>
+                        </div>
+                        <span>Electrónica Básica</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-progress="80"></div>
+                        </div>
+                        <span>Resolución de Problemas</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-progress="95"></div>
+                        </div>
+                        <span>Trabajo en Equipo</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-progress="75"></div>
+                        </div>
+                        <span>Documentación Técnica</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-progress="88"></div>
+                        </div>
+                        <span>Presentación de Proyectos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="conclusions">
+                <h3>Conclusiones del Proyecto</h3>
+                <div class="conclusion-cards">
+                    <div class="conclusion-card">
+                        <h4><i class="fas fa-lightbulb"></i> Lo que Aprendimos</h4>
+                        <ul>
+                            <li>Arduino es una herramienta poderosa y accesible</li>
+                            <li>La programación puede controlar el mundo físico</li>
+                            <li>Los proyectos complejos se logran paso a paso</li>
+                            <li>El trabajo en equipo es fundamental</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="conclusion-card">
+                        <h4><i class="fas fa-rocket"></i> Proyecciones Futuras</h4>
+                        <ul>
+                            <li>Agregar sensores para mayor automatización</li>
+                            <li>Crear una app móvil para control remoto</li>
+                            <li>Implementar múltiples aviones</li>
+                            <li>Añadir efectos meteorológicos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Proyecto AeroSim</h4>
+                    <p>Simulador de Pista de Aterrizaje desarrollado con Arduino UNO para fines educativos.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Estudiantes</h4>
+                    <p>Grado 11° - Tecnología e Informática<br>
+                    Año 2024</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tecnologías</h4>
+                    <p>Arduino UNO, C++, HTML5, CSS3, JavaScript</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Proyecto AeroSim. Desarrollado con ❤️ por estudiantes del CRC , ROGER PASENOS POR FAVOR  .</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
